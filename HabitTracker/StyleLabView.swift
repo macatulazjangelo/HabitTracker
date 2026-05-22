@@ -2,8 +2,6 @@
 //  StyleLabView.swift
 //  HabitTracker
 //
-//  Created by Codex on 5/22/26.
-//
 
 import CoreImage
 import CoreImage.CIFilterBuiltins

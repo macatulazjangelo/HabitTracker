@@ -2,8 +2,6 @@
 //  ActivityGridView.swift
 //  HabitTracker
 //
-//  Created by Codex on 5/22/26.
-//
 
 import SwiftUI
 
