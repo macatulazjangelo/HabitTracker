@@ -72,7 +72,7 @@ final class NotificationManager {
         // 2) Overdue
         let overdueContent = UNMutableNotificationContent()
         overdueContent.title = habit.name
-        overdueContent.body = "You’re behind. Do it now to keep your streak."
+        overdueContent.body = "Your garden can still grow today. One small win is enough."
         overdueContent.sound = .default
 
         let baseTotal = habit.reminderHour * 60 + habit.reminderMinute

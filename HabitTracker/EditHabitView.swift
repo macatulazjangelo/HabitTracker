@@ -17,6 +17,8 @@ struct EditHabitView: View {
     @State private var selectedMode: PetMode
     @State private var reminderTime: Date
     @State private var overdueMinutes: Int
+    @State private var durationMinutes: Int
+    @State private var isKeystone: Bool
 
     init(habit: Habit) {
         self.habit = habit
@@ -26,6 +28,8 @@ struct EditHabitView: View {
         _selectedMode = State(initialValue: PetMode(rawValue: habit.petMode) ?? .habit)
         _reminderTime = State(initialValue: EditHabitView.reminderDate(hour: habit.reminderHour, minute: habit.reminderMinute))
         _overdueMinutes = State(initialValue: habit.overdueMinutes)
+        _durationMinutes = State(initialValue: habit.durationMinutes)
+        _isKeystone = State(initialValue: habit.isKeystone)
     }
 
     private var trimmedName: String {
@@ -183,6 +187,12 @@ struct EditHabitView: View {
             Stepper(value: $overdueMinutes, in: 0...360, step: 15) {
                 Text("Overdue after \(overdueMinutes) min")
             }
+
+            Stepper(value: $durationMinutes, in: 2...180, step: 5) {
+                Text("Estimated duration \(durationMinutes) min")
+            }
+
+            Toggle("Keystone habit", isOn: $isKeystone)
         }
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -207,6 +217,8 @@ struct EditHabitView: View {
         habit.reminderHour = comps.hour ?? habit.reminderHour
         habit.reminderMinute = comps.minute ?? habit.reminderMinute
         habit.overdueMinutes = overdueMinutes
+        habit.durationMinutes = durationMinutes
+        habit.isKeystone = isKeystone
         try? modelContext.save()
         dismiss()
     }

@@ -14,6 +14,6 @@ struct HabitTrackerApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: [Habit.self, JournalEntry.self])
+        .modelContainer(for: [Habit.self, JournalEntry.self, Companion.self, RewardEvent.self])
     }
 }

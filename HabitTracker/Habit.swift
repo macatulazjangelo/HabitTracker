@@ -16,11 +16,14 @@ final class Habit {
     var reminderHour: Int = 21
     var reminderMinute: Int = 0
     var overdueMinutes: Int = 60
+    var durationMinutes: Int = 10
+    var isKeystone: Bool = false
+    var deferredUntil: Date?
     var petID: String = "sprout"
     var petMode: String = "habit"
     var themeID: String = "mint"
-    // IMPORTANT: must NOT be private, and MUST have a default value for migration.
     var completedDaysBlob: Data = Data()
+    var skippedDaysBlob: Data = Data()
 
     init(
         name: String,
@@ -28,18 +31,26 @@ final class Habit {
         reminderHour: Int = 21,
         reminderMinute: Int = 0,
         overdueMinutes: Int = 60,
+        durationMinutes: Int = 10,
+        isKeystone: Bool = false,
+        deferredUntil: Date? = nil,
         petID: String = "sprout",
         petMode: String = "habit",
         themeID: String = "mint",
-        completedDays: [Date] = [])
+        completedDays: [Date] = [],
+        skippedDays: [Date] = [])
     {
         self.id = UUID()
         self.name = name
         self.createdAt = createdAt
         self.completedDaysBlob = Habit.encodeDays(completedDays)
+        self.skippedDaysBlob = Habit.encodeDays(skippedDays)
         self.reminderHour = reminderHour
         self.reminderMinute = reminderMinute
         self.overdueMinutes = overdueMinutes
+        self.durationMinutes = durationMinutes
+        self.isKeystone = isKeystone
+        self.deferredUntil = deferredUntil
         self.petID = petID
         self.petMode = petMode
         self.themeID = themeID
@@ -48,6 +59,11 @@ final class Habit {
     var completedDays: [Date] {
         get { Habit.decodeDays(completedDaysBlob) }
         set { completedDaysBlob = Habit.encodeDays(newValue) }
+    }
+
+    var skippedDays: [Date] {
+        get { Habit.decodeDays(skippedDaysBlob) }
+        set { skippedDaysBlob = Habit.encodeDays(newValue) }
     }
 
     private static func encodeDays(_ days: [Date]) -> Data {

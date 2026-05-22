@@ -16,6 +16,9 @@ struct AddHabitView: View {
     @State private var selectedPetID = PetCatalog.pets[0].id
     @State private var selectedThemeID = PetCatalog.themes[0].id
     @State private var selectedMode: PetMode = .habit
+    @State private var reminderTime = Date.now
+    @State private var durationMinutes = 10
+    @State private var isKeystone = false
 
     private var trimmedName: String {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -54,6 +57,25 @@ struct AddHabitView: View {
                                 }
                             }
                     }
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Today planning")
+                            .font(.headline)
+
+                        DatePicker("Usual time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+
+                        Stepper(value: $durationMinutes, in: 2...180, step: 5) {
+                            Text("\(durationMinutes) min")
+                        }
+
+                        Toggle("Keystone habit", isOn: $isKeystone)
+
+                        Text("Keystone habits are the tiny wins the app recommends on overloaded days.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(16)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
 
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Companion style")
@@ -157,6 +179,10 @@ struct AddHabitView: View {
 
         let habit = Habit(
             name: trimmedName,
+            reminderHour: Calendar.current.component(.hour, from: reminderTime),
+            reminderMinute: Calendar.current.component(.minute, from: reminderTime),
+            durationMinutes: durationMinutes,
+            isKeystone: isKeystone,
             petID: selectedPetID,
             petMode: selectedMode.rawValue,
             themeID: selectedThemeID
