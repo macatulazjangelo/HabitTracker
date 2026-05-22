@@ -163,7 +163,7 @@ struct ContentView: View {
 
     private func beginDelete(_ habit: Habit) {
         withAnimation(.smooth(duration: 0.2)) {
-            deletingHabitIDs.insert(habit.id)
+            _ = deletingHabitIDs.insert(habit.id)
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {

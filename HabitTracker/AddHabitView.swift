@@ -167,7 +167,7 @@ struct AddHabitView: View {
     }
 }
 
-private struct PetChoiceButton: View {
+struct PetChoiceButton: View {
     let pet: PetCharacter
     let theme: HabitTheme
     let mood: PetMood

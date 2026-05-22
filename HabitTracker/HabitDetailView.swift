@@ -19,6 +19,7 @@ struct HabitDetailView: View {
     @State private var journalText = ""
     @State private var showingCheckIn = false
     @State private var activityRange: ActivityRange = .quarter
+    @State private var showingEditHabit = false
 
     private var journalEntries: [JournalEntry] {
         allJournalEntries.filter { $0.habitID == habit.id }
@@ -190,10 +191,23 @@ struct HabitDetailView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Habit")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showingEditHabit = true
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                }
+                .accessibilityLabel("Edit habit")
+            }
+        }
         .sheet(isPresented: $showingCheckIn) {
             CompleteHabitSheet(habit: habit) { note in
                 complete(note: note)
             }
+        }
+        .sheet(isPresented: $showingEditHabit) {
+            EditHabitView(habit: habit)
         }
         .onAppear {
             reminderTime = Calendar.current.date(
